@@ -13,14 +13,14 @@ pipeline {
             steps {
                 echo 'Subindo container isolado para compilação...'
                 // O parâmetro --rm deleta o container assim que ele termina a tarefa
-                sh 'docker-compose run --rm build-stage'
+                sh 'docker compose run --rm build-stage'
             }
         }
 
         stage('Testes (Container 2)') {
             steps {
                 echo 'Subindo container isolado para testes...'
-                sh 'docker-compose run --rm test-stage'
+                sh 'docker compose run --rm test-stage'
             }
         }
     }
@@ -28,7 +28,7 @@ pipeline {
     post {
         always {
             echo 'Finalizando limpeza da rede do docker-compose...'
-            sh 'docker-compose down'
+            sh 'docker compose down'
         }
     }
 }
